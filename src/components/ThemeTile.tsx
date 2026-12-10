@@ -25,7 +25,7 @@ export function ThemeTile({ theme, selected, color, onToggle, index }: Props) {
   // Petit « pop » quand l'état change.
   const pop = useSharedValue(1);
   useEffect(() => {
-    pop.value = withSequence(withSpring(1.06, { damping: 8, stiffness: 500 }), withSpring(1, { damping: 10 }));
+    pop.set(withSequence(withSpring(1.06, { damping: 8, stiffness: 500 }), withSpring(1, { damping: 10 })));
   }, [selected, pop]);
   const popStyle = useAnimatedStyle(() => ({ transform: [{ scale: pop.value }] }));
 

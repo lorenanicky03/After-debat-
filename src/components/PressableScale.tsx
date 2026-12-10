@@ -33,11 +33,11 @@ export function PressableScale({
       {...rest}
       disabled={disabled}
       onPressIn={(e) => {
-        scale.value = withSpring(pressedScale, { damping: 15, stiffness: 400 });
+        scale.set(withSpring(pressedScale, { damping: 15, stiffness: 400 }));
         onPressIn?.(e);
       }}
       onPressOut={(e) => {
-        scale.value = withSpring(1, { damping: 12, stiffness: 300 });
+        scale.set(withSpring(1, { damping: 12, stiffness: 300 }));
         onPressOut?.(e);
       }}
       onPress={(e) => {

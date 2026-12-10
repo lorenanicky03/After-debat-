@@ -40,10 +40,10 @@ export default function GameScreen() {
 
   // Distribution de la première carte au lancement de la partie.
   useEffect(() => {
-    ty.value = withTiming(0, { duration: 520, easing: Easing.out(Easing.back(1.15)) });
-    rot.value = withTiming(0, { duration: 560, easing: Easing.out(Easing.back(1.4)) });
-    op.value = withTiming(1, { duration: 220 });
-    stackOp.value = withDelay(250, withTiming(1, { duration: 300 }));
+    ty.set(withTiming(0, { duration: 520, easing: Easing.out(Easing.back(1.15)) }));
+    rot.set(withTiming(0, { duration: 560, easing: Easing.out(Easing.back(1.4)) }));
+    op.set(withTiming(1, { duration: 220 }));
+    stackOp.set(withDelay(250, withTiming(1, { duration: 300 })));
   }, [ty, rot, op, stackOp]);
 
   // Entrée de la nouvelle carte, du côté opposé à la sortie.
@@ -51,9 +51,9 @@ export default function GameScreen() {
     const dir = direction.current;
     if (dir === 0) return;
     const from = dir * Math.min(width, 520) * 0.8;
-    tx.value = withSequence(withTiming(from, { duration: 0 }), withTiming(0, { duration: 300, easing: Easing.out(Easing.back(1.1)) }));
-    rot.value = withSequence(withTiming(dir * 8, { duration: 0 }), withTiming(0, { duration: 340, easing: Easing.out(Easing.back(1.5)) }));
-    op.value = withSequence(withTiming(0, { duration: 0 }), withTiming(1, { duration: 160 }));
+    tx.set(withSequence(withTiming(from, { duration: 0 }), withTiming(0, { duration: 300, easing: Easing.out(Easing.back(1.1)) })));
+    rot.set(withSequence(withTiming(dir * 8, { duration: 0 }), withTiming(0, { duration: 340, easing: Easing.out(Easing.back(1.5)) })));
+    op.set(withSequence(withTiming(0, { duration: 0 }), withTiming(1, { duration: 160 })));
     direction.current = 0;
     busy.current = false;
   }, [index, width, tx, rot, op]);
@@ -92,9 +92,9 @@ export default function GameScreen() {
     busy.current = true;
     direction.current = dir;
     const out = -dir * Math.min(width, 520) * 0.8;
-    tx.value = withTiming(out, { duration: OUT_MS, easing: Easing.in(Easing.quad) });
-    rot.value = withTiming(-dir * 10, { duration: OUT_MS });
-    op.value = withTiming(0, { duration: OUT_MS });
+    tx.set(withTiming(out, { duration: OUT_MS, easing: Easing.in(Easing.quad) }));
+    rot.set(withTiming(-dir * 10, { duration: OUT_MS }));
+    op.set(withTiming(0, { duration: OUT_MS }));
     setTimeout(() => goTo(target), OUT_MS);
   };
 
