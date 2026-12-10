@@ -18,8 +18,6 @@ export const colors = {
   yellow: '#FFD447',
   blue: '#42BFFF',
   green: '#A5E65A',
-  /** Vert de l'univers Famille, distinct du vert citron du niveau SOFT. */
-  emerald: '#3BE08C',
 
   /** Texte posé sur une couleur vive. */
   ink: '#101014',

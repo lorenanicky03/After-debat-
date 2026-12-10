@@ -65,7 +65,7 @@ Les noms d'icônes sont ceux d'[Ionicons](https://icons.expo.fyi/Index).
 |---|---|
 | Fond | `#101014` / `#191920` / `#24242D` |
 | Texte | `#FFFFFF` / `#B9BAC5` |
-| Famille | Vert `#3BE08C` |
+| Famille | Orange `#FF914D` |
 | Amis | Bleu `#42BFFF` |
 | Amoureux | Rose `#FF4FA3` |
 | SOFT | Vert `#A5E65A` |
