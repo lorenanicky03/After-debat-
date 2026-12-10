@@ -5,7 +5,7 @@ export const famille: UniverseSource = {
   id: 'famille',
   name: 'Famille',
   tagline: 'Les grands débats du repas de famille',
-  color: colors.orange,
+  color: colors.emerald,
   icon: 'home',
   themes: [
     {
