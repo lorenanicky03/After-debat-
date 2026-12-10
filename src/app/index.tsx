@@ -7,7 +7,7 @@ import { LevelBadge } from '../components/LevelBadge';
 import { Logo } from '../components/Logo';
 import { Screen } from '../components/Screen';
 import { UniverseCard } from '../components/UniverseCard';
-import { LEVELS, TOTAL_QUESTIONS, UNIVERSES } from '../data';
+import { LEVELS, UNIVERSES } from '../data';
 import { useGame } from '../game/GameContext';
 import { colors, fonts } from '../theme';
 
@@ -51,7 +51,6 @@ export default function Home() {
         {LEVELS.map((l) => (
           <LevelBadge key={l} level={l} size="sm" />
         ))}
-        <Text style={styles.levelsText}>· {TOTAL_QUESTIONS} questions</Text>
       </Animated.View>
 
       <Text style={styles.section}>Choisis ton univers</Text>
@@ -94,11 +93,6 @@ const styles = StyleSheet.create({
     gap: 6,
     marginTop: 16,
     flexWrap: 'wrap',
-  },
-  levelsText: {
-    fontFamily: fonts.bodyBold,
-    color: colors.textDim,
-    fontSize: 13,
   },
   section: {
     fontFamily: fonts.display,

@@ -29,7 +29,7 @@ export default function SetupScreen() {
   let error: string | null = null;
   if (!Number.isFinite(value) || value < 1) error = 'Choisis au moins 1 question.';
   else if (value > available)
-    error = `Seulement ${available} questions disponibles avec ces thèmes. Ajoute des thèmes ou baisse le nombre.`;
+    error = 'Pas assez de questions avec ces thèmes. Ajoute des thèmes ou baisse le nombre.';
 
   const choosePreset = (n: number) => {
     setCustom(false);
@@ -67,8 +67,10 @@ export default function SetupScreen() {
       <Animated.View entering={FadeInDown.springify().damping(16)}>
         <Text style={styles.title}>Combien de cartes ?</Text>
         <Text style={styles.subtitle}>
-          <Text style={{ color: universe.color }}>{available} questions</Text> disponibles dans{' '}
-          {themeIds.length} thème{themeIds.length > 1 ? 's' : ''}.
+          <Text style={{ color: universe.color }}>
+            {themeIds.length} thème{themeIds.length > 1 ? 's' : ''}
+          </Text>{' '}
+          sélectionné{themeIds.length > 1 ? 's' : ''}.
         </Text>
       </Animated.View>
 

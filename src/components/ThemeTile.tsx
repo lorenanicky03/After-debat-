@@ -58,12 +58,17 @@ export function ThemeTile({ theme, selected, color, onToggle, index }: Props) {
               {selected && <Ionicons name="checkmark" size={16} color={color} />}
             </View>
           </View>
-          <Text style={[styles.name, { color: fg }]} numberOfLines={3}>
-            {theme.name}
-          </Text>
-          <Text style={[styles.count, { color: selected ? 'rgba(16,16,20,0.65)' : colors.textDim }]}>
-            {theme.questions.length} questions
-          </Text>
+          <View>
+            <Text style={[styles.name, { color: fg }]} numberOfLines={3}>
+              {theme.name}
+            </Text>
+            <Text
+              style={[styles.description, { color: selected ? 'rgba(16,16,20,0.65)' : colors.textDim }]}
+              numberOfLines={3}
+            >
+              {theme.description}
+            </Text>
+          </View>
         </Animated.View>
       </PressableScale>
     </Animated.View>
@@ -113,9 +118,10 @@ const styles = StyleSheet.create({
     lineHeight: 22,
     marginTop: 12,
   },
-  count: {
+  description: {
     fontFamily: fonts.bodyBold,
     fontSize: 12,
+    lineHeight: 16,
     marginTop: 4,
   },
 });

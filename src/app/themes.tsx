@@ -8,7 +8,6 @@ import { PressableScale } from '../components/PressableScale';
 import { Screen } from '../components/Screen';
 import { ThemeTile } from '../components/ThemeTile';
 import { TopBar } from '../components/TopBar';
-import { poolFor } from '../game/deck';
 import { useGame } from '../game/GameContext';
 import { colors, fonts, radius } from '../theme';
 
@@ -18,7 +17,6 @@ export default function ThemesScreen() {
 
   const allIds = universe.themes.map((t) => t.id);
   const allSelected = themeIds.length === allIds.length;
-  const available = poolFor(universe, themeIds).length;
 
   const toggle = (id: string) =>
     setThemeIds(themeIds.includes(id) ? themeIds.filter((t) => t !== id) : [...themeIds, id]);
@@ -45,8 +43,7 @@ export default function ThemesScreen() {
         </View>
         <Text style={styles.title}>Choisis tes thèmes</Text>
         <Text style={styles.subtitle}>
-          {themeIds.length} thème{themeIds.length > 1 ? 's' : ''} sélectionné{themeIds.length > 1 ? 's' : ''} ·{' '}
-          <Text style={{ color: universe.color }}>{available} questions</Text>
+          {themeIds.length} thème{themeIds.length > 1 ? 's' : ''} sélectionné{themeIds.length > 1 ? 's' : ''}
         </Text>
       </Animated.View>
 

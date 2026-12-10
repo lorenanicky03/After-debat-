@@ -36,7 +36,7 @@ function buildUniverse(source: UniverseSource): Universe {
           });
         });
       }
-      return { id: t.id, name: t.name, icon: t.icon, questions };
+      return { id: t.id, name: t.name, description: t.description, icon: t.icon, questions };
     }),
   };
 }
@@ -50,8 +50,3 @@ export function getUniverse(id: string | undefined): Universe | undefined {
 export function getTheme(universe: Universe, themeId: string): Theme | undefined {
   return universe.themes.find((t) => t.id === themeId);
 }
-
-export const TOTAL_QUESTIONS = UNIVERSES.reduce(
-  (n, u) => n + u.themes.reduce((m, t) => m + t.questions.length, 0),
-  0,
-);

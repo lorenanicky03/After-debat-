@@ -15,6 +15,8 @@ export interface Question {
 export interface Theme {
   id: string;
   name: string;
+  /** Micro-phrase affichée sous le nom : le genre de questions du thème. */
+  description: string;
   /** Nom d'icône Ionicons. */
   icon: string;
   questions: Question[];
@@ -34,6 +36,7 @@ export interface Universe {
 export interface ThemeSource {
   id: string;
   name: string;
+  description: string;
   icon: string;
   soft: string[];
   medium: string[];

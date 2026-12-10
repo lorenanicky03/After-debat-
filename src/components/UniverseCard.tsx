@@ -14,7 +14,6 @@ interface Props {
 }
 
 export function UniverseCard({ universe, onPress, index = 0, compact }: Props) {
-  const total = universe.themes.reduce((n, t) => n + t.questions.length, 0);
   return (
     <Animated.View entering={FadeInDown.delay(120 + index * 90).springify().damping(16)}>
       <PressableScale
@@ -39,7 +38,7 @@ export function UniverseCard({ universe, onPress, index = 0, compact }: Props) {
             </Text>
             {!compact && (
               <Text style={styles.meta}>
-                {universe.themes.length} thèmes · {total} questions
+                {universe.themes.length} thèmes
               </Text>
             )}
           </View>
